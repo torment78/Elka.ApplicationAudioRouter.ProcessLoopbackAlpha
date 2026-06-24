@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App/Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine/Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine.vcxproj" Id="7e198731-632e-435e-9adf-48bb5cba91db" />
+</Solution>
+

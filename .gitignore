@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+x64/
+artifacts/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
