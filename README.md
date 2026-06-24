@@ -51,19 +51,15 @@ The app restores the selected output and route rows, but it does not auto-start 
 
 - Windows 10 2004 or newer recommended for process loopback capture.
 - x64 Windows.
-- .NET 8 Desktop Runtime for framework-dependent release builds.
+- .NET 8 Desktop Runtime installed on the machine.
 - Visual Studio 2026 / MSBuild with the C++ desktop toolchain to build from source.
 - Optional: an ASIO driver if you want ASIO output.
 
 ## Running The Alpha Release
 
-Use the release zip for testing. Extract the whole folder and run:
+Download the `win-x64-framework-dependent.exe` release asset and run it from any folder. The exe is published as a framework-dependent single-file app, so the native engine DLL and app metadata are bundled into the exe.
 
-```text
-Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App.exe
-```
-
-Do not run the standalone `.exe` asset by itself unless you know the native engine DLL and .NET runtime files are next to it. The zip contains the expected file layout.
+A zip asset is also provided for people who prefer downloading a compressed package. It contains the same runnable exe.
 
 ## Building From Source
 
@@ -80,6 +76,14 @@ Release | x64
 ```
 
 The native engine project copies its DLL into the WPF app output folder as part of the build.
+
+## Publishing The Single-File Exe
+
+Build `Release | x64` first, then publish the WPF app as framework-dependent single-file:
+
+```powershell
+dotnet publish .\Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App\Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App.csproj -c Release -r win-x64 --self-contained false -p:Platform=x64 -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=embedded
+```
 
 ## Current Alpha Limits
 

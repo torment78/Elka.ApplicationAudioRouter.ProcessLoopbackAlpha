@@ -10,7 +10,16 @@
     <RootNamespace>Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.App</RootNamespace>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
   </PropertyGroup>
 
-</Project>
+  <ItemGroup>
+    <Content Include="..\x64\$(Configuration)\Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine.dll"
+             Link="Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine.dll"
+             TargetPath="Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine.dll"
+             CopyToPublishDirectory="PreserveNewest"
+             ExcludeFromSingleFile="false"
+             Condition="Exists('..\x64\$(Configuration)\Elka.ApplicationAudioRouter.ProcessLoopbackAlpha.Engine.dll')" />
+  </ItemGroup>
 
+</Project>
